@@ -13,6 +13,9 @@ ROOT = Path(__file__).resolve().parent.parent
 EXAMPLES = ROOT / "examples"
 
 GIB = 1024**3
+# Sizes of the two duplicated files in examples/duplicate_files.tsv.
+IMAGE_SIZE = 2048
+REPORT_SIZE = 512
 
 
 def test_both_formats_preserve_sorted_blocks_and_exact_csv_bytes(tmp_path):
@@ -43,9 +46,6 @@ def test_both_formats_preserve_sorted_blocks_and_exact_csv_bytes(tmp_path):
     assert summary.read_bytes() == (header + root + a + z).encode()
     assert detail.read_bytes() == (header + root + root_rows + a + a_rows + z + z_rows).encode()
     assert other.read_bytes() == ("/\r\n" + root_rows + "/a\r\n" + a_rows + "/z\r\n" + z_rows).encode()
-# Sizes of the two duplicated files in examples/duplicate_files.tsv.
-IMAGE_SIZE = 2048
-REPORT_SIZE = 512
 
 
 def folder_line(folder, file_size, copies):
